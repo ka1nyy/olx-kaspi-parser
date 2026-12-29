@@ -1,0 +1,50 @@
+[project]
+name = "olx-kaspi-parser"
+version = "0.1.0"
+description = "Finds second-hand things on OLX.kz and Kaspi Obyavleniya that cost less than such things usually do."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "ka1nyy" }]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "protego>=0.4",
+    "pydantic>=2.10",
+    "rich>=13.9",
+    "selectolax>=1.0",
+]
+
+[project.optional-dependencies]
+bot = ["python-telegram-bot[job-queue]>=21.10"]
+
+[project.scripts]
+olx-kaspi-parser = "olx_kaspi_parser.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.15", "pytest>=8.3", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Listing text is Russian; Cyrillic look-alikes in string literals are intentional.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tables of phrases: one pattern per line reads better than a pattern cut into pieces.
+"src/olx_kaspi_parser/{kinds,specs,topics,reading,request,sizes}.py" = ["E501"]
+# A list of words in one string is easier to read and to extend than a list of literals.
+"src/olx_kaspi_parser/{typos,traits,narrowing}.py" = ["SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src"]
+strict = true
