@@ -15,13 +15,14 @@ from .models import SITES, Evaluation, Facts, Listing, SearchPlan, SourceName
 from .narrowing import Narrower, narrowers
 from .pricing import Offer, usual_prices
 from .reading import read
-from .request import wider
+from .request import model_only, wider
 from .scoring import another_thing, score
 from .sources import Blocked, Gone, RateLimited, Source, SourceError
 from .store import Store
 from .words import words
 
 DETAILS = 8  # full pages opened per scan
+_FEW = 12  # adverts found by a search, half a page; fewer, and the model alone is asked too
 _CARD_PREVIEW = 80  # characters of a description that a search card certainly shows
 
 
@@ -115,18 +116,31 @@ class Scanner:
     def _search(
         self, name: SourceName, plan: SearchPlan, found: dict[str, Listing], report: ScanReport
     ) -> None:
-        """Ask in the words of the request; when nothing is there, in fewer words."""
+        """Ask in the words of the request; when nothing is there, in fewer words. When little
+        is there and the request names a model, ask for the brand and the model alone as well:
+        Kaspi wants every word, and "Sony a6400" is not titled «фотоаппарат». What else that
+        brings is sorted out by the same checks as everything."""
+        errors = len(report.errors)
+        listings: list[Listing] = []
         for phrase in (plan.title, *wider(plan.title)):
-            errors = len(report.errors)
             listings = self._read_pages(self.sources[name], phrase, plan.city, report)
             if phrase != plan.title:
                 report.notes.append(
                     f"{SITES[name]}: по словам «{plan.title}» ничего нет, поискал «{phrase}»"
                 )
-            for listing in listings:
-                found.setdefault(listing.uid, listing)
             if listings or len(report.errors) > errors:
-                return
+                break
+        model = model_only(plan.title)
+        if model and len(listings) < _FEW and len(report.errors) == errors:
+            more = self._read_pages(self.sources[name], model, plan.city, report)
+            if new := {item.uid for item in more} - {item.uid for item in listings}:
+                report.notes.append(
+                    f"{SITES[name]}: по словам «{plan.title}» нашлось мало, "
+                    f"поискал и «{model}»: ещё {len(new)}"
+                )
+            listings += more
+        for listing in listings:
+            found.setdefault(listing.uid, listing)
 
     def _read_pages(
         self, source: Source, phrase: str, city: str, report: ScanReport
@@ -202,7 +216,7 @@ def _evaluate(
         if facts["kind"].value == "item" and same_item(wanted, item)
     ]
     offers = [*same, *earlier]
-    usual = usual_prices(offers)
+    usual = usual_prices(offers, asked)
     evaluations = []
     for item, facts in read_now:
         price = usual.get(item.uid)

@@ -12,14 +12,14 @@ from dataclasses import dataclass
 from typing import Literal
 
 from .cities import find_city
-from .identity import NUMBERED, VERSIONS
+from .identity import CATEGORIES, NUMBERED, VERSIONS
 from .models import Criterion, SearchPlan
 from .money import budget
 from .numerals import digits
 from .sizes import without_sizes
 from .specs import COLORS, specs
 from .typos import Correction, correct
-from .words import fold, is_adjective, is_code, joined, words
+from .words import fold, is_adjective, is_code, joined, stem, words
 
 
 @dataclass(frozen=True, slots=True)
@@ -348,6 +348,17 @@ def wider(name: str) -> list[str]:
 
 def _is_noun(word: str) -> bool:
     return word.isalpha() and not word.isascii() and not is_adjective(word)
+
+
+def model_only(name: str) -> str:
+    """The brand and the model code without the kind of thing they stand for: «фотоаппарат sony
+    a6400» -> «sony a6400». A site that wants every word misses the adverts titled "Sony a6400".
+    Empty when any other word would be left out."""
+    tokens = name.split()
+    kept = [token for token in tokens if not {stem(w) for w in words(token)} <= CATEGORIES]
+    if len(kept) == len(tokens) or not all(token.isascii() for token in kept):
+        return ""
+    return " ".join(kept) if any(map(is_code, words(" ".join(kept)))) else ""
 
 
 def _cut(text: str, found: re.Match[str]) -> str:

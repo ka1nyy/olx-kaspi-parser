@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from olx_kaspi_parser.request import Request, parse_request, wider
+from olx_kaspi_parser.request import Request, model_only, parse_request, wider
 from olx_kaspi_parser.words import stem, words
 
 LINES = (Path(__file__).parent / "requests.txt").read_text("utf-8").splitlines()
@@ -101,3 +101,19 @@ def test_two_names_and_two_cities_are_searched_separately():
 )
 def test_wider_phrases(title, phrases):
     assert wider(title) == phrases
+
+
+@pytest.mark.parametrize(
+    ("title", "model"),
+    [
+        ("фотоаппарат sony a6400", "sony a6400"),
+        ("робот пылесос dyson v11", "dyson v11"),
+        ("ноутбук игровой rtx 4060", ""),  # without «ноутбук» it is a graphics card
+        ("чехол samsung s23", ""),
+        ("фотоаппарат зеркальный nikon d3500", ""),  # the adjective could matter
+        ("пылесос dyson", ""),  # no model to stand for the vacuum cleaner
+        ("sony a6400", ""),
+    ],
+)
+def test_model_only(title, model):
+    assert model_only(title) == model

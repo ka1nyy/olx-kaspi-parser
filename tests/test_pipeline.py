@@ -146,6 +146,40 @@ def test_a_phrase_without_results_is_shortened(store, ad):
     assert [e.listing for e in report.suitable] == [fitting]
 
 
+class EveryWordSource(FakeSource):
+    """Finds an advert only when its title has every word of the search, as Kaspi does."""
+
+    def search(self, query, page, city):
+        self.searches.append((query, page, city))
+        wanted = set(query.split())
+        return Page(
+            [item for item in self.listings if wanted <= set(item.title.lower().split())],
+            has_next=False,
+        )
+
+
+def test_a_search_that_finds_little_also_asks_for_the_model_alone(store, ad):
+    plan = parse_request("фотоаппарат sony a6400").plans[0].on(["kaspi"])
+    named = ad(title="Фотоаппарат Sony a6400", price=330_000)
+    bare = ad(title="Sony a6400 kit", price=340_000)
+    lens = ad(title="Объектив для Sony a6400", price=90_000)
+    source = EveryWordSource([named, bare, lens])
+    report = scan(store, source, plan=plan)
+    assert [query for query, *_ in source.searches] == ["фотоаппарат sony a6400", "sony a6400"]
+    assert len(report.evaluations) == 3  # the advert found twice counts once
+    assert {e.listing.uid for e in report.suitable} == {named.uid, bare.uid}
+    assert report.notes == [
+        "Kaspi: по словам «фотоаппарат sony a6400» нашлось мало, поискал и «sony a6400»: ещё 2"
+    ]
+
+
+def test_a_search_that_finds_enough_is_not_repeated(store, ad):
+    plan = parse_request("фотоаппарат sony a6400").plans[0].on(["kaspi"])
+    source = EveryWordSource([ad(title="Фотоаппарат Sony a6400") for _ in range(12)])
+    scan(store, source, plan=plan)
+    assert [query for query, *_ in source.searches] == ["фотоаппарат sony a6400"]
+
+
 def test_a_failed_search_is_not_repeated_in_other_words(store):
     plan = parse_request("зимние шины 205/55 r16").plans[0].on(["kaspi"])
     source = FakeSource(fail=SourceError("kaspi", "HTTP 500"))

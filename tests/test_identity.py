@@ -53,6 +53,15 @@ from olx_kaspi_parser.identity import advert_keys, item, same_item
         ("ps5 с дисководом и двумя геймпадами", "PS5 Slim", None),
         ("ps5 с дисководом", "PS5 с дисководом", True),
         ("ноутбук с rtx 4070", "Ноутбук Lenovo RTX 4060", False),
+        ("фотоаппарат sony a6400", "Sony a6400 kit 16-50mm", True),
+        ("фотоаппарат sony a6400", "Продам Sony A6400", True),
+        ("фотоаппарат sony a6400", "Объектив для Sony a6400", False),
+        ("фотоаппарат sony a6400", "Sony ZV-E10", False),
+        ("canon r50", "Фотоаппарат Canon EOS R50 плюс объектив Kit 18-45mm", True),
+        ("iphone 8", "Айфон 8 плюс 64 гб", False),
+        ("пылесос dyson v11", "Dyson V11 Absolute", True),
+        ("робот пылесос xiaomi s10", "Samsung Galaxy S10", False),
+        ("чехол samsung s23", "Samsung S23", False),
     ],
 )
 def test_same_item(make_listing, wanted, title, same):

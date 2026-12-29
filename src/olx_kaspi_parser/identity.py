@@ -29,6 +29,21 @@ IMPLIED = frozenset(
     | {stem(w) for w in ("ноутбук", "телефон", "смартфон", "планшет", "приставка", "консоль")}
     | {stem(w) for w in ("видеокарта", "часы", "наушники", "игровой", "игровая", "беспроводные")}
 )
+# Kinds of things that a model code stands for: "Sony a6400" is a camera, "Dyson V11" a vacuum
+# cleaner. Not accessories: "Samsung S23" is not a case for one.
+CATEGORIES = frozenset(
+    stem(w)
+    for w in (
+        *("фотоаппарат", "видеокамера", "пылесос", "робот", "телевизор", "монитор", "проектор"),
+        *("принтер", "роутер", "колонка", "кофемашина", "микроволновка", "холодильник"),
+        *("мультиварка", "блендер", "фен", "квадрокоптер", "самокат", "электросамокат"),
+        *("шуруповерт", "перфоратор", "синтезатор"),
+    )
+)
+# Words a seller adds before or after a bare model: "Продам Sony A6400 новый".
+_SALE = frozenset(
+    {"б", "у"} | {stem(w) for w in ("продам", "продаю", "продается", "срочно", "новый", "новая")}
+)
 UNITS = frozenset(
     {"гб", "gb", "гц", "hz", "дюйм", "дюймов", "см", "мм", "mm", "м", "метр", "метра", "метров"}
     | {"л", "кг", "шт", "вт", "w", "квт", "kw", "v", "ач", "ah", "мач", "mah"}
@@ -149,7 +164,7 @@ def _plain(wanted: Item, title: Sequence[str], head: Sequence[str]) -> bool | No
     named = bool(wanted.codes or wanted.generations) or len(wanted.plain) > 1
     needed = [w for w in wanted.plain if not (named and w in IMPLIED)]
     missing = [word for word in needed if not _named(word, title)]
-    if not missing:
+    if not missing or _model_alone(missing, wanted, title):
         return True
     if all(_named(word, head) for word in missing):
         # "Acer nitro 5 ... обмен на macbook": the title is about something else.
@@ -158,6 +173,18 @@ def _plain(wanted: Item, title: Sequence[str], head: Sequence[str]) -> bool | No
         )
     # Half of a longer name in the title is a hint; nothing at all is another item.
     return None if len(missing) < len(needed) else False
+
+
+def _model_alone(missing: Sequence[str], wanted: Item, title: Sequence[str]) -> bool:
+    """A title of the brand and the model code alone, "Sony a6400 kit", leaves out the kind of
+    thing. One that names a thing in Russian, «Объектив для Sony a6400», says what it is."""
+    brands = [word for word in wanted.plain if word.isascii()]
+    return (
+        bool(wanted.codes)
+        and all(word in CATEGORIES for word in missing)
+        and all(word in title for word in (*wanted.codes, *brands))
+        and all(word.isascii() or word in _SALE for word in title)
+    )
 
 
 def _other_name(missing: Sequence[str], wanted: Item, title: Sequence[str]) -> bool:
