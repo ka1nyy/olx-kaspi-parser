@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>olx-kaspi-parser</title>
+<style>
+:root { --bg:#f6f5f2; --card:#fff; --ink:#1d1f1e; --soft:#6b706d; --line:#e2e0da; --good:#0b7a4b; --bad:#b3412e; --range:#a9cdb9; color-scheme:light dark }
+@media (prefers-color-scheme:dark) { :root { --bg:#161817; --card:#1f2221; --ink:#eceeed; --soft:#9aa19d; --line:#303432; --good:#4cc38a; --bad:#ef8a75; --range:#3a6650 } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif }
+main { max-width:860px; margin:0 auto; padding:48px 20px 80px }
+.lead { margin:0 0 20px }
+h1 { font-size:28px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em }
+form { display:flex; gap:8px }
+input[type=text] { flex:1; min-width:0; font:inherit; font-size:18px; padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:inherit }
+input[type=text]:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--good); outline-offset:2px }
+button { font:inherit; cursor:pointer }
+form button { padding:0 22px; border:0; border-radius:10px; background:var(--ink); color:var(--bg); font-weight:600 }
+form button:disabled { opacity:.5; cursor:default }
+.undo, .narrower button { border:0; padding:0; background:none; color:inherit; text-decoration:underline; text-underline-offset:4px }
+.narrower { margin:10px 0 }
+.narrower ul { margin:4px 0 0 } .narrower li::before { content:"→"; color:var(--soft) }
+.examples { display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 0 }
+.examples button { border:0; padding:4px 0; text-align:left; background:none; color:var(--soft); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px }
+.examples button:hover { color:var(--ink) }
+.soft { color:var(--soft) }
+#status { margin:28px 0 16px }
+#status p { margin:0 0 6px }
+article { display:grid; grid-template-columns:200px 1fr; gap:20px; padding:16px; margin:0 0 12px; background:var(--card); border:1px solid var(--line); border-radius:12px }
+article img, .nophoto { width:200px; height:150px; object-fit:cover; border-radius:8px; background:var(--line) }
+.nophoto { display:grid; place-items:center; color:var(--soft); font-size:14px }
+h2 { font-size:18px; line-height:1.35; margin:0 }
+h2 a { color:inherit; text-decoration:none }
+h2 a:hover { text-decoration:underline }
+.verdict { font-weight:600; margin:10px 0 2px }
+.cheap { color:var(--good) } .dear { color:var(--bad) }
+.scale { position:relative; height:8px; margin:8px 0 4px; border-radius:4px; background:var(--line); overflow:hidden }
+.scale i { position:absolute; top:0; bottom:0; background:var(--range) }
+.scale b { position:absolute; top:0; bottom:0; width:4px; margin-left:-2px; background:currentColor }
+ul { list-style:none; margin:10px 0 0; padding:0 }
+li { padding-left:22px; position:relative }
+li::before { position:absolute; left:0; font-weight:700 }
+.good::before { content:"+"; color:var(--good) } .bad::before { content:"−"; color:var(--bad) } .ask::before { content:"?"; color:var(--soft) }
+.warn { color:var(--bad); font-weight:600 } .warn::before { content:"!" }
+.refused { padding:14px 16px; margin:0 0 12px; border:1px solid var(--line); border-radius:12px }
+.refused p { margin:0 0 4px }
+.refused a { color:inherit; font-weight:600; text-underline-offset:4px }
+details { margin-top:40px; color:var(--soft) } summary { cursor:pointer } details p { margin:8px 0 0 }
+body.drop { outline:4px dashed var(--good); outline-offset:-12px }
+@media (max-width:620px) { main { padding-top:28px } form { flex-direction:column } form button { padding:14px } article { grid-template-columns:1fr } article img, .nophoto { width:100%; height:190px } }
+</style>
+<main>
+<h1>Что ищете?</h1>
+<p class="soft lead">Б/у вещи на OLX и Kaspi Объявлениях: что стоит дешевле обычного и о чём спросить продавца.</p>
+<form>
+  <input type="text" name="q" aria-label="Что ищете" placeholder="MacBook Air M2 16/512, батарея от 85%, до 450 тыс" autocomplete="off" autofocus required>
+  <button>Найти</button>
+</form>
+<div class="examples">
+  <button type="button">iphone 13 128 в Алматы до 130 тыс, без ремонта</button>
+  <button type="button">macbook air m2 до 450 тыс</button>
+  <button type="button">ps5 в Астане до 350 тыс</button>
+  <button type="button">детская коляска до 40 тыс</button>
+</div>
+<div id="status" role="status"></div>
+<div id="refused"></div>
+<div id="cards"></div>
+<details>
+  <summary>Как читать карточку</summary>
+  <p>«На 20% дешевле обычного» — по сравнению с тем, сколько другие продавцы просят за такую же вещь с той же памятью, батареей и состоянием. На полосе светлая часть — обычные цены, в неё попадают около двух третей объявлений, а метка — эта цена.</p>
+  <p>«Оценка» показывает, из чего сложилась обычная цена: сколько стоит такая вещь без особенностей и что добавляют или отнимают память, батарея, ремонт, коробка.</p>
+  <p>Вверху то, что дешевле обычного, подходит под ваши условия и подробно описано. «Цены на такое очень разные» значит, что под этим названием продают разные модели: уточните поиск.</p>
+  <p>Это цены объявлений, а не сделок. Не платите заранее, проверяйте вещь при встрече.</p>
+</details>
+</main>
+<script>
+const form = document.forms[0], field = form.q, button = form.querySelector('button');
+const [status, refused, cards] = ['#status', '#refused', '#cards'].map(id => document.querySelector(id));
+let pages = [], saved = '', waiting = 0;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function draw(card) {
+  const node = el('article');
+  const photo = card.image ? el('img') : el('div', 'nophoto', 'без фото');
+  if (card.image) { photo.alt = ''; photo.loading = 'lazy'; photo.referrerPolicy = 'no-referrer'; photo.src = card.image; }
+  const body = el('div'), title = el('h2'), link = el('a', '', `${card.title} — ${card.price}`);
+  link.href = card.url; link.target = '_blank'; link.rel = 'noreferrer';
+  title.append(link);
+  const verdict = el('p', 'verdict ' + (card.percent >= 3 ? 'cheap' : card.percent <= -3 ? 'dear' : ''), card.verdict);
+  body.append(title, el('div', 'soft', [card.specs, card.place].filter(Boolean).join(' · ')), verdict);
+  if (card.usual && card.percent !== null) body.append(scale(card, verdict.className));
+  if (card.usual) body.append(el('div', 'soft', card.usual));
+  if (card.why.length) body.append(el('div', 'soft', 'Оценка: ' + card.why.join(', ')));
+  const list = el('ul');
+  for (const [name, items] of [['warn', card.warnings], ['good', card.good], ['bad', card.bad], ['ask', card.ask]])
+    if (items.length) list.append(el('li', name, (name === 'ask' ? 'Спросите: ' : '') + items.join('; ')));
+  body.append(list);
+  node.append(photo, body);
+  return node;
+}
+
+// The strip runs from nothing to twice the usual price.
+function scale(card, className) {
+  const node = el('div', 'scale ' + className.replace('verdict', '')), at = part => Math.min(98, Math.max(2, part * 50)) + '%';
+  const range = el('i'), mark = el('b');
+  range.style.left = at(card.position[0]); range.style.right = 100 - parseFloat(at(card.position[1])) + '%';
+  mark.style.left = at(1 - card.percent / 100);
+  node.append(range, mark);
+  return node;
+}
+
+const forget = () => { pages = []; saved = ''; };
+
+// Base64, because Safari saves pages in a binary format.
+const encode = file => new Promise((done, failed) => {
+  const reader = new FileReader();
+  reader.onload = () => done(reader.result.split(',')[1]);
+  reader.onerror = failed;
+  reader.readAsDataURL(file);
+});
+
+const send = async (path, data) => (await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })).json();
+
+async function search() {
+  waiting++;
+  button.disabled = true;
+  refused.replaceChildren();
+  cards.replaceChildren();
+  const step = el('p', 'soft', 'Читаю объявления…');
+  status.replaceChildren(step);
+  const watch = setInterval(async () => {
+    const { progress } = await (await fetch('/progress')).json();
+    if (progress) step.textContent = progress[0].toUpperCase() + progress.slice(1) + '…';
+  }, 700);
+  try {
+    const result = await send('/search', { text: field.value, pages, saved });
+    if (result.error) return status.replaceChildren(el('p', 'warn', result.error));
+    status.replaceChildren(el('p', '', 'Ищу: ' + result.request), ...fixed(result), el('p', 'soft', `Просмотрено ${result.read}, подходит ${result.suitable}.`), ...[...result.notes, ...result.errors].map(text => el('p', 'soft', text)), ...narrow(result.narrower));
+    refused.append(...result.refused.map(ask));
+    cards.append(...result.cards.map(draw));
+  } catch {
+    status.replaceChildren(el('p', 'warn', 'Программа не отвечает. Запустите её ещё раз.'));
+  } finally {
+    clearInterval(watch);
+    button.disabled = false;
+  }
+}
+
+// Words that leave prices close together; a click searches again with the word.
+function narrow(words) {
+  if (!words.length) return [];
+  const box = el('div', 'narrower'), list = el('ul');
+  box.append(el('p', '', 'Цены на такое очень разные. Уточните поиск:'), list);
+  for (const { text, search: again } of words) {
+    const item = el('li'), button = el('button', '', text);
+    button.type = 'button';
+    button.addEventListener('click', () => { field.value = again; forget(); search(); });
+    item.append(button);
+    list.append(item);
+  }
+  return [box];
+}
+
+function fixed({ corrections, as_typed }) {
+  if (!corrections.length) return [];
+  const line = el('p', 'soft', `Исправлено: ${corrections.map(pair => pair.join(' → ')).join(', ')}. `), undo = el('button', 'undo', 'Искать как написано');
+  undo.addEventListener('click', () => { field.value = as_typed; forget(); search(); });
+  line.append(undo);
+  return [line];
+}
+
+// A site that refuses programs: the person opens the page, the program picks up the saved file.
+function ask({ site, title, url }) {
+  const box = el('div', 'refused'), link = el('a', '', `Открыть «${title}» на ${site}`), line = el('p');
+  link.href = url; link.target = '_blank'; link.rel = 'noreferrer';
+  line.append(`${site} не отвечает программам, но отвечает вам. `, link);
+  const hint = el('p', 'soft', 'Сохраните открывшуюся страницу (Ctrl+S или ⌘S) в «Загрузки», и объявления появятся здесь сами. Можно и перетащить файл сюда.');
+  box.append(line, hint);
+  link.addEventListener('click', () => pickUp(Date.now() / 1000, hint));
+  return box;
+}
+
+async function pickUp(since, hint) {
+  const turn = ++waiting;
+  hint.textContent = 'Жду сохранённую страницу: Ctrl+S или ⌘S, папка «Загрузки». Если система спросит про доступ к «Загрузкам», разрешите.';
+  while (turn === waiting) {
+    const { page, error } = await send('/download', { since });
+    if (turn !== waiting) return;
+    if (error) { hint.textContent = 'Не получилось заглянуть в «Загрузки». Перетащите сохранённый файл сюда.'; return; }
+    if (page) { saved = page; return search(); }
+    await new Promise(done => setTimeout(done, 1500));
+  }
+}
+
+form.addEventListener('submit', event => { event.preventDefault(); forget(); search(); });
+document.querySelector('.examples').addEventListener('click', event => { if (event.target.type === 'button') { field.value = event.target.textContent; forget(); search(); } });
+for (const name of ['dragover', 'dragleave', 'drop']) addEventListener(name, async event => {
+  event.preventDefault();
+  document.body.classList.toggle('drop', name === 'dragover');
+  if (name !== 'drop' || !event.dataTransfer.files.length) return;
+  pages = await Promise.all([...event.dataTransfer.files].map(encode));
+  saved = '';
+  field.value ? search() : field.focus();
+});
+</script>
