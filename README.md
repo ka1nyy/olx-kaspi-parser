@@ -30,7 +30,7 @@ The search page opens in your browser. Next time start it with `~/olx-kaspi-pars
 - **«на 36% дешевле обычного»** compares the price with what other sellers ask for the same thing with the same memory, battery and condition. On the bar, the light part is the usual range, where about two thirds of such ads fall, and the mark is this price.
 - **«Оценка»** shows what that usual price is made of: the price of such a thing with nothing notable about it, then what the memory, battery, repairs or box add or take away.
 - **«цены на такое очень разные»** means that different things are sold under these words. The card then names no discount, and the page offers words that narrow the search.
-- **«похоже на копию»**: the brand is often copied and this price belongs to the cheap group. The card says what the originals ask.
+- **«похоже на копию»**: the brand is often copied and this price belongs to the cheap group. The card says what the originals here ask. When there are too few originals to compare, their cards say so and give the same figure.
 - **+ − ?** are what the seller states, good and bad, and what to ask before you go.
 
 Cards are sorted by a score out of 10: up to 6 for the price, 2 for meeting your requirements and 2 for a description that says enough and confirms what you asked for. The terminal prints it before each card.
@@ -83,7 +83,7 @@ A saved page works here as well: `--page olx.html`. In a pipe the output is tab-
 
 It does not compare a phone with the average phone. A price model looks at the memory, battery, year, condition, box, repairs and the words of the title, and estimates what such a thing is usually offered for. Then it shows the difference.
 
-Checked on 2,698 Kaspi ads from 68 searches, always estimating an ad from the other sellers only. Half of the estimates for an iPhone 13, a PS5 or a MacBook Air were within 9–13% of the asking price, and over all searches where prices agree, within 22%. On 26 later searches that chose no setting of the model, the 10 with enough sellers and agreeing prices gave 18%. `tools/accuracy.py` repeats the check on the ads you have read.
+Checked on 2,699 Kaspi ads from 68 searches, always estimating an ad from the other sellers only. Half of the estimates for an iPhone 13, a PS5 or a MacBook Air were within 9–13% of the asking price, and over all searches where prices agree, within 22%. On 26 later searches that chose no setting of the model, the 10 with enough sellers and agreeing prices gave 18%. `tools/accuracy.py` repeats the check on the ads you have read.
 
 Some words cover very different things: among the ads collected for the check, a «кофемашина» cost from 35 to 550 thousand. The program measures its own error on the ads it has read, and there it says «цены на такое очень разные» instead of inventing a discount, and suggests words that narrow the search.
 
