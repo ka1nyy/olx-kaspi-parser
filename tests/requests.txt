@@ -1,0 +1,232 @@
+# Invented requests and how a person reads them:
+# request | name of the thing | what else was asked for
+# Two names divided by "+" are two searches. true and false stand for wishes: box=true, repaired=false.
+
+# Budgets
+MacBook Air M2 в Астане до 450 тыс | macbook air m2 | city=Астана max=450000
+macbook air m2 до 450 000 тг | macbook air m2 | max=450000
+MacBook Air M1 до 250.000 | macbook air m1 | max=250000
+машина до 1,5 млн в Усть-Каменогорске | машина | city=Усть-Каменогорск max=1500000
+ищу детскую коляску за 40к | детская коляска | max=40000
+айфон 12 до 100 | iphone 12 | max=100000
+xbox series s до 90 | xbox series s | max=90000
+айфон 15 про 256 не дороже полмиллиона | iphone 15 pro | max=500000 storage_gb=256
+куплю макбук эйр м1 8/256 не дороже двухсот тысяч | macbook air m1 | max=200000 ram_gb=8 storage_gb=256
+куплю телевизор 55 дюймов до ста пятидесяти тысяч | телевизор 55 дюймов | max=150000
+комп игровой до полмиллиона | компьютер игровой | max=500000
+макбук про 14 м3 про 18/512 до миллиона | macbook pro 14 m3 pro | max=1000000 ram_gb=18 storage_gb=512
+мотоцикл до полутора миллионов | мотоцикл | max=1500000
+ноутбук 100-150 тыс | ноутбук | min=100000 max=150000
+ноутбук от 100 до 150 тыс | ноутбук | min=100000 max=150000
+ноутбук 100000 | ноутбук | max=100000
+ноутбук 100 000 | ноутбук | max=100000
+айфон 13 150 000 | iphone 13 | max=150000
+iphone 13 128 150 000 тг | iphone 13 | max=150000 storage_gb=128
+ноут с видеокартой 4060 от 400 до 600 тысяч | ноутбук видеокарта rtx 4060 | min=400000 max=600000
+айфон 12 64гб в алматы от 60 до 100 тысяч | iphone 12 | city=Алматы min=60000 max=100000 storage_gb=64
+гитара акустическая 20-40 тысяч | гитара акустическая | min=20000 max=40000
+диван от 50 000 до 120 000 тенге | диван | min=50000 max=120000
+велосипед от 900 тыс до 1,2 млн | велосипед | min=900000 max=1200000
+iphone 13 в районе 180 тысяч | iphone 13 | max=180000
+отдам 200 за айфон 13 | iphone 13 | max=200000
+холодильник дороже 100 тыс | холодильник | min=100000
+телевизор samsung 200к максимум | телевизор samsung | max=200000
+бюджет 80 тысяч, нужен самокат | самокат | max=80000
+кресло 25 тыс | кресло | max=25000
+4к телевизор до 200к | 4к телевизор | max=200000
+samsung s24 ultra 512 не дороже 400 | samsung s24 ultra | max=400000 storage_gb=512
+
+# Places
+айфон 12 про макс 256 до 220 шымкент | iphone 12 pro max | city=Шымкент max=220000 storage_gb=256
+ноутбук леново легион 5 до 400 тыс в караганде | ноутбук lenovo legion 5 | city=Караганда max=400000
+xiaomi redmi note 13 до 60 тысяч тенге павлодар | xiaomi redmi note 13 | city=Павлодар max=60000
+коляска в усть каменогорске | коляска | city=Усть-Каменогорск
+велосипед в Семее | велосипед | city=Семей
+семена газонной травы | семена газонная трава |
+семейная палатка | семейная палатка |
+диван в Алматы или Астане до 100к | диван + диван | city=Алматы max=100000
+
+# Configuration
+айфон 13 128 гб до 150к | iphone 13 | max=150000 storage_gb=128
+iphone 13 256 | iphone 13 | storage_gb=256
+iphone 16 256 | iphone 16 | storage_gb=256
+macbook air m2 16/512 | macbook air m2 | ram_gb=16 storage_gb=512
+macbook air m2 16 512 | macbook air m2 | ram_gb=16 storage_gb=512
+ноутбук 16гб 512гб до 250к | ноутбук | max=250000 ram_gb=16 storage_gb=512
+ноутбук для работы 8/256 до 100 тысяч | ноутбук | max=100000 ram_gb=8 storage_gb=256
+ноут для учебы до 150 тысяч 16 гб | ноутбук | max=150000 ram_gb=16
+игровой ноутбук rtx 3060 16 гб озу до 350к | игровой ноутбук rtx 3060 | max=350000 ram_gb=16
+ноутбук 16/512 rtx 4060 до полмиллиона алматы | ноутбук rtx 4060 | city=Алматы max=500000 ram_gb=16 storage_gb=512
+macbook pro m1 16/1тб | macbook pro m1 | ram_gb=16 storage_gb=1024
+редми нот 12 про 8/256 до 70к | redmi note 12 pro | max=70000 ram_gb=8 storage_gb=256
+iphone 13 128 или 256 | iphone 13 | storage_gb=128
+ssd 512 гб | ssd 512 гб |
+оперативная память ddr4 16 гб | оперативная память ddr4 16 гб |
+видеокарта rtx 3060 12gb | видеокарта rtx 3060 12gb |
+видеокарта 3060 до 120 | видеокарта rtx 3060 | max=120000
+iphone 13 батарея от 85% | iphone 13 | battery=85
+iphone 13 pro до 250 000 тг астана акб 85+ | iphone 13 pro | city=Астана max=250000 battery=85
+айфон 13 про макс 80 акб и выше до 280к | iphone 13 pro max | max=280000 battery=80
+iphone 14 без царапин акб от 85 до 250 тыщ | iphone 14 | max=250000 battery=85 scratches=false
+айфон 14 про макс до 300 000 тенге, батарея не меньше 80, без ремонта | iphone 14 pro max | max=300000 battery=80 repaired=false
+macbook до 200 циклов | macbook | cycles=200
+macbook не старше 2022 года | macbook | year=2022
+macbook pro 2021 и новее до 700к | macbook pro | max=700000 year=2021
+айфон se 2020 до 50 | iphone se 2020 | max=50000
+айфон 14 про макс 1 тб | iphone 14 pro max | storage_gb=1024
+
+# Condition and wishes
+iphone 13 без ремонта с коробкой | iphone 13 | repaired=false box=true
+новый ps5 с гарантией | ps5 | condition=new warranty=true
+macbook на запчасти | macbook | condition=broken
+айфон 11 не битый до 80к | iphone 11 | max=80000 cracked=false
+айфон 13 мини не битый не залоченный до 150к | iphone 13 mini | max=150000 cracked=false locked=false
+стиральная машина lg рабочая | стиральная машина lg | faulty=false
+холодильник в рабочем состоянии до 60к | холодильник | max=60000 faulty=false
+письменный стол рабочий до 30 тыс | письменный стол | max=30000 faulty=false
+рабочий стол до 30 тыс | рабочий стол | max=30000
+айфон 15 только новый запечатанный | iphone 15 | condition=new
+холодильник б/у до 70к павлодар с доставкой | холодильник | city=Павлодар max=70000 condition=used delivery=true
+айфон 13 без вмятин и царапин до 170 тыс | iphone 13 | max=170000 scratches=false
+самсунг s23 без трещин и сколов | samsung s23 | cracked=false
+iphone 15 pro без царапин и сколов | iphone 15 pro | scratches=false cracked=false
+ищу плейстешн 4 до 70к без ремонта | ps4 | max=70000 repaired=false
+пс5 до 180, можно без коробки | ps5 | max=180000
+диван до 50к астана можно б/у | диван | city=Астана max=50000
+айфон 14 про можно в рассрочку каспи ред | iphone 14 pro | installment=true
+айфон 16 про макс не дороже 550к с гарантией | iphone 16 pro max | max=550000 warranty=true
+нинтендо свитч олед до 130к с коробкой | nintendo switch oled | max=130000 box=true
+airpods pro 2 оригинал с гарантией до 50к | airpods pro 2 | max=50000 original=true warranty=true
+фен дайсон оригинал до 120 тыс | фен dyson | max=120000 original=true
+скрипка полный комплект | скрипка | complete=true
+айфон 13 как новый до 200к | iphone 13 | max=200000 as_new=true
+macbook air m1 в отличном состоянии | macbook air m1 | as_new=true
+айфон 13 родная батарея, экран родной | iphone 13 | battery_replaced=false screen_replaced=false
+диван угловой раскладной алматы до 100к самовывоз | диван угловой раскладной | city=Алматы max=100000
+айфон 12 до 90 не обмен | iphone 12 | max=90000
+нужен айфон 13 синий до 160к | iphone 13 | max=160000 color=синий
+чёрный диван до 80 тысяч | диван | max=80000 color=чёрный
+macbook air m2 торг | macbook air m2 | bargain=true
+
+# What is not wanted
+телевизор не самсунг до 100к | телевизор | max=100000 not=samsung
+айфон 13 только не про до 200к | iphone 13 | max=200000 not=pro
+видеокарта rtx 3070 не майнинг до 130к | видеокарта rtx 3070 | max=130000 not=майнинг
+
+# Two things in one request
+iphone 13 или 14 | iphone 13 + iphone 14 |
+айфон 13 и 14 до 250к | iphone 13 + iphone 14 | max=250000
+iphone 13 pro или 14 pro до 300к | iphone 13 pro + iphone 14 pro | max=300000
+macbook air m1 или m2 до 350к | macbook air m1 + macbook air m2 | max=350000
+ps4 или xbox one | ps4 + xbox one |
+диван или кресло в Астане | диван + кресло | city=Астана
+macbook air или pro m1 | macbook air + macbook pro m1 |
+
+# Sizes
+скрипка 3/4 | скрипка 3/4 |
+скрипка 4/4 до 60 000 | скрипка 4/4 | max=60000
+шины зимние 205/55 r16 до 60к | шины зимние 205/55 r16 | max=60000
+кроссовки nike 42 размер до 25 тыс | кроссовки nike 42 размер | max=25000
+велик взрослый 26 колеса до 50к | велосипед взрослый 26 колеса | max=50000
+стиралка lg 7 кг до 80 000 | стиральная машина lg 7 кг | max=80000
+детская коляска 3 в 1 до 60 тыс | детская коляска 3 в 1 | max=60000
+эпл вотч 8 45мм до 100к | apple watch 8 45мм | max=100000
+apple watch se 44 до 60к | apple watch se 44 | max=60000
+кровать 160х200 с матрасом до 90к | кровать 160x200 матрас | max=90000
+велосипед детский 20 дюймов до 35 тыс | велосипед детский 20 дюймов | max=35000
+телевизор 50 дюйм 90 мың теңге дейін | телевизор 50 дюйм | max=90000
+монитор 27 дюймов 144 гц до 90к | монитор 27 дюймов 144 гц | max=90000
+
+# Slips and slang
+fqajy 13 lj 200 nsczx | iphone 13 | max=200000
+vfr,er ghj v1 lj 400r | macbook pro m1 | max=400000
+ьфслищщл зкщ ь1 до 380к | macbook pro m1 | max=380000
+rjkzcrf d fcnfyt lj 40 nsc | коляска | city=Астана max=40000
+Айфoн 13 прo дo 230к | iphone 13 pro | max=230000
+айфоон 13 прро до 200к | iphone 13 pro | max=200000
+самсунк а54 до 90 тыщ | samsung a54 | max=90000
+samsyng a54 до 80т | samsung a54 | max=80000
+сансунг с24 ультра до 420 тыс | samsung s24 ultra | max=420000
+макбок айр м2 до 400 | macbook air m2 | max=400000
+самакат ксяоми до 70 тыс | самокат xiaomi | max=70000
+халадильник до 60 тыс карагандa | холодильник | city=Караганда max=60000
+стол письменый белый до 30к | стол письменный | max=30000 color=белый
+стрижка для собак | стрижка собак |
+тепловизор до 200к | тепловизор | max=200000
+айпод про 2 до 40к | airpods pro 2 | max=40000
+айфон хр 64 до 70 тыс | iphone xr | max=70000 storage_gb=64
+сони плейстейшн 4 про до 90 | sony ps4 pro | max=90000
+мак мини м2 до 250к | mac mini m2 | max=250000
+фотик кэнон до 100к | фотоаппарат canon | max=100000
+электросамокат куго до 120 тысяч | электросамокат kugoo | max=120000
+микроволновка до 15к | микроволновка | max=15000
+велосипед для ребенка до 30 тысяч | велосипед детский | max=30000
+"самсунк" а54 | самсунк a54 |
+
+# Kazakh and English
+айфон 11 алматыда 80 мыңға дейін | iphone 11 | city=Алматы max=80000
+айфон 13 алматыдан 170 мыңға дейін | iphone 13 | city=Алматы max=170000
+маған айфон 14 керек 200 мыңнан аспасын шымкент | iphone 14 | city=Шымкент max=200000
+сатып аламын iphone 12 астанада | iphone 12 | city=Астана
+велосипед балаға 30 мыңға дейін астана | велосипед детский | city=Астана max=30000
+айфон 15 плюс жаңа алматы 350 мыңға дейін | iphone 15 plus | city=Алматы max=350000 condition=new
+iphone 13 128gb 90% battery almaty under 200k | iphone 13 | city=Алматы max=200000 storage_gb=128 battery=90
+ps5 with box in astana up to 200k | ps5 | city=Астана max=200000 box=true
+used laptop under 150k | ноутбук | max=150000 condition=used
+
+# Politeness
+привет, ищу айфон 13 до 200к | iphone 13 | max=200000
+здравствуйте, подскажите есть ли у вас скрипка 1/2 | скрипка 1/2 |
+
+# Whole requests as they come
+продайте мне пианино до 100 тысяч алматы | пианино | city=Алматы max=100000
+ищу аэрогриль недорогой, до 25к | аэрогриль | max=25000
+самсунг s22 ultra 12/256 черный до 230 тысяч | samsung s22 ultra | max=230000 ram_gb=12 storage_gb=256 color=чёрный
+телек сяоми 43 дюйма новый до 110 | телевизор xiaomi 43 дюйма | max=110000 condition=new
+швейная машинка рабочая 30-50к караганда | швейная машинка | city=Караганда min=30000 max=50000 faulty=false
+айпад 10 поколения 256 с коробкой | ipad 10 поколения | storage_gb=256 box=true
+коньки 38 размер белые | коньки 38 размер | color=белый
+зимняя резина r16 205/60 комплект до 90 тыс | зимняя резина r16 205/60 комплект | max=90000
+rtx 4070 super от 200к до 280к | rtx 4070 super | min=200000 max=280000
+хонор 90 или хонор 200 до 120к | honor 90 + honor 200 | max=120000
+макбук эир м3 16гб 512 актау | macbook air m3 | city=Актау ram_gb=16 storage_gb=512
+сони плейстейшен 4 про до 90 с двумя джойстиками | sony playstation 4 pro двумя джойстиками | max=90000
+iphone 14 plus, акб не ниже 88, до 210к | iphone 14 plus | max=210000 battery=88
+духи шанель оригинал | духи шанель | original=true
+стол-книжка б/у до 15 тысяч в таразе | стол-книжка | city=Тараз max=15000 condition=used
+монитор 27 дюймов 165 гц до 80 тыс | монитор 27 дюймов 165 гц | max=80000
+электрогитара левосторонняя | электрогитара левосторонняя |
+беговел для ребёнка 2 года до 20 тыс тг | детский беговел | max=20000
+нужен генератор 3 квт бензиновый, не дороже 90 000 | генератор 3 квт бензиновый | max=90000
+Ноутбук для учёбы, 16 гб оперативки, ssd 512, до 220 тыс | ноутбук | max=220000 ram_gb=16 storage_gb=512
+игровое кресло красное с доставкой | игровое кресло | color=красный delivery=true
+холодильник атлант астана самовывоз до 60 | холодильник атлант | city=Астана max=60000
+huawei watch gt 4 46mm | huawei watch gt 4 46mm |
+айфон 11 до 70к не залоченный, экран родной | iphone 11 | max=70000 locked=false screen_replaced=false
+samsung galaxy tab s9 fe 128 до 180к | samsung galaxy tab s9 fe | max=180000 storage_gb=128
+велосипед stels 26 колеса, до 45 000 тенге, семей | велосипед stels 26 колеса | city=Семей max=45000
+kindle paperwhite до 40к | kindle paperwhite | max=40000
+gjceljvjqrf bosch lj 100r | посудомоечная машина bosch | max=100000
+айфон хр 128 гб до 60 тысяч без царапин | iphone xr | max=60000 storage_gb=128 scratches=false
+шуруповёрт макита 18в | шуруповерт makita 18в |
+кровать 160 на 200 с матрасом до 80к | кровать 160 на 200 с матрасом | max=80000
+playstation 5 slim в рассрочку | playstation 5 slim | installment=true
+mac mini m4 16/256 запечатанный | mac mini m4 | ram_gb=16 storage_gb=256 condition=new
+пылесос моющий karcher от 50 до 100 тысяч | пылесос моющий karcher | min=50000 max=100000
+детский самокат трехколесный за 10 тысяч | детский самокат трехколесный | max=10000
+xiaomi 14t pro 512 до 250к с гарантией | xiaomi 14t pro | max=250000 storage_gb=512 warranty=true
+asus rog strix g16 rtx 4070 до 700к | asus rog strix g16 rtx 4070 | max=700000
+велотренажер жезказган | велотренажер | city=Жезказган
+телефон до 50000 с батареей от 85 процентов | телефон | max=50000 battery=85
+шымкентте iphone 13 керек 170 мыңға дейін | iphone 13 | city=Шымкент max=170000
+холодильник в рудном до 80к | холодильник | city=Рудный max=80000
+кресло для детей до 15к | детское кресло | max=15000
+наушники для игр | игровые наушники |
+балаға велосипед керек | детский велосипед |
+ноутбук 15,6 дюйма 8 гигов | ноутбук 15.6 дюйма | ram_gb=8
+очень хочу себе стиральную машинку на 6 кг с гарантией в городе Павлодар | стиральная машина на 6 кг | city=Павлодар warranty=true
+ұялы телефон самсунг 100 мыңға дейін | телефон самсунг | max=100000
+пылесос самсунг или lg до 40 тыс | пылесос samsung + пылесос lg | max=40000
+iphone 13 128 голубой или розовый | iphone 13 | storage_gb=128
+ойын компьютері | игровой компьютер |
+ойын приставкасы | игровая приставка |
