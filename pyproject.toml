@@ -1,6 +1,6 @@
 [project]
 name = "olx-kaspi-parser"
-version = "0.1.0"
+version = "0.2.0"
 description = "Finds second-hand things on OLX.kz and Kaspi Obyavleniya that cost less than such things usually do."
 readme = "README.md"
 license = "MIT"
