@@ -134,7 +134,7 @@ def _print(request: Request, report: ScanReport, limit: int) -> None:
             console.print(terminal(evaluation), highlight=False, soft_wrap=True)
     else:
         for e in shown:
-            item, usual = e.listing, e.usual.price if e.usual else ""
+            item, usual = e.listing, e.usual.price if e.usual and not e.usual.few else ""
             print(e.score.value, item.price or "", usual, item.title, item.city, item.url, sep="\t")
     messages.print(
         f"Просмотрено {len(report.evaluations)}, подходит {len(report.suitable)}, "

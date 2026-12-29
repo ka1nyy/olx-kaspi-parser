@@ -141,8 +141,13 @@ def test_alerts_per_scan_are_limited_and_weak_offers_skipped(bot, telegram, make
 def test_vague_prices_and_probable_copies_are_not_sent(bot, telegram, make_listing):
     vague = replace(USUAL, low=150_000, high=900_000)
     copy = replace(USUAL, original=900_000)
+    few = replace(USUAL, few=True)
     bot.report = ScanReport(
-        [replace(evaluate(make_listing(price=200_000)), usual=usual) for usual in (vague, copy)],
+        [
+            # Scored as a good offer, so only what is known about its price can hold it back.
+            replace(evaluate(make_listing(price=300_000)), usual=usual)
+            for usual in (vague, copy, few)
+        ],
         narrowers=[Narrower("pro", 700_000, 4)],
     )
     replies = send(bot, telegram, bot.on_request, "macbook")

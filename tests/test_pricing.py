@@ -7,6 +7,7 @@ import pytest
 
 from olx_kaspi_parser.pricing import MIN_SELLERS, Offer, usual_prices
 from olx_kaspi_parser.reading import read
+from olx_kaspi_parser.words import stem, words
 
 
 @pytest.fixture
@@ -132,6 +133,21 @@ def test_copies_of_a_branded_thing_are_priced_apart(make_listing):
     copy, original = prices[copies[0].listing.uid], prices[originals[0].listing.uid]
     assert copy.original == pytest.approx(71_000, rel=0.05) and copy.price < 25_000
     assert original.original is None and original.price == pytest.approx(70_000, rel=0.1)
+    assert not original.few
+
+
+def test_originals_too_few_to_estimate_are_marked_with_what_copies_cite(make_listing):
+    def earbuds(price):
+        listing = make_listing(title="AirPods Pro 2", price=price)
+        return Offer(listing, read(listing))
+
+    copies = [earbuds(price) for price in (14_000, 16_000, 18_000, 19_000, 21_000, 23_000)]
+    originals = [earbuds(price) for price in (66_000, 72_000, 80_000)]
+    prices = usual_prices([*copies, *originals])
+    copy, original = prices[copies[0].listing.uid], prices[originals[0].listing.uid]
+    assert original.few and original.sellers == 3
+    assert original.price == copy.original == 72_000
+    assert original.discount(60_000) is None
 
 
 @pytest.mark.parametrize(
@@ -158,3 +174,25 @@ def test_the_reasons_add_up_to_the_estimate(make_listing):
     reasons = dict(estimate.reasons)
     assert reasons["storage"] > 0 > reasons["screen_broken"]
     assert estimate.base * (1 + sum(reasons.values())) == pytest.approx(estimate.price, rel=0.01)
+
+
+def test_only_words_that_several_sellers_add_are_reasons(make_listing):
+    def phone(title, price):
+        listing = make_listing(title=title, price=price)
+        return Offer(listing, read(listing))
+
+    sample = [phone("iPhone 13", 200_000 + n * 2_000) for n in range(4)]
+    sample += [phone("Смартфон 13", 170_000 + n * 2_000) for n in range(3)]
+    sample += [phone("iPhone 13 Midnight", 240_000 + n * 2_000) for n in range(4)]
+    sample += [phone("iPhone 13 с чехлом", 290_000 + n * 2_000) for n in range(2)]
+    told = {
+        name
+        for usual in usual_prices(sample, words("iphone 13")).values()
+        for name, _ in usual.reasons
+    }
+    assert "word:midnight" in told
+    assert "word:" + stem("чехлом") not in told  # two sellers cannot vouch for a share
+    assert "word:iphone" not in told  # every offer is an iPhone 13, whatever its title says
+    assert "word:iphone" in {
+        name for usual in usual_prices(sample).values() for name, _ in usual.reasons
+    }

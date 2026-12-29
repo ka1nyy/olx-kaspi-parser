@@ -43,8 +43,15 @@ def test_verdict(evaluate, price, usual, verdict):
 
 def test_a_probable_copy_is_named_and_compared_with_copies(evaluate):
     offer = card(evaluate(replace(USUAL, original=900_000), price=300_000))
-    assert offer.verdict == "похоже на копию: оригинал обычно около 900 тыс. ₸"
+    assert offer.verdict == "похоже на копию: оригиналы здесь около 900 тыс. ₸"
     assert offer.usual == "копии 340–470 тыс. ₸" and offer.percent is None
+
+
+def test_originals_too_few_to_compare_cite_what_the_copies_cite(evaluate):
+    few = Usual(price=900_000, low=900_000, high=900_000, sellers=3, few=True)
+    offer = card(evaluate(few, price=800_000))
+    assert offer.verdict == "оригиналов здесь мало для сравнения: 3 продавца, около 900 тыс. ₸"
+    assert offer.percent is None and offer.usual == "" and offer.why == []
 
 
 def test_the_usual_price_is_explained(evaluate):

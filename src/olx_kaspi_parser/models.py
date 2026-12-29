@@ -105,8 +105,11 @@ class Usual:
     base: int = 0  # what such a thing with nothing notable about it asks
     # What leads from `base` to `price`, as shares of `base`, the largest first: ("storage", 0.12).
     reasons: tuple[tuple[str, float], ...] = ()
-    original: int | None = None  # set for a probable copy: what the originals usually ask
+    original: int | None = None  # set for a probable copy: what the originals ask
     search_vague: bool | None = None  # decided for the whole search; None: by this range alone
+    # Set for an original among copies when the originals are too few for an estimate: `price` is
+    # then what they ask, the same figure that the copies cite, and nothing is called cheap.
+    few: bool = False
 
     @property
     def spread(self) -> float:
@@ -120,7 +123,7 @@ class Usual:
         return self.spread > 0.55 if self.search_vague is None else self.search_vague
 
     def discount(self, price: int | None) -> float | None:
-        return (self.price - price) / self.price if price else None
+        return (self.price - price) / self.price if price and not self.few else None
 
 
 @dataclass(slots=True, frozen=True)

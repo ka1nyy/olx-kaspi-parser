@@ -70,8 +70,12 @@ def _measure(phrase: str, listings: Sequence[Listing]) -> _Search | None:
         if same_item(wanted, listing)
         if (facts := read(listing, asked))["kind"].value == "item"
     ]
-    usual = usual_prices(offers)
-    known = [offer for offer in offers if offer.priced and offer.listing.uid in usual]
+    usual = usual_prices(offers, asked)
+    known = [
+        offer
+        for offer in offers
+        if offer.priced and offer.listing.uid in usual and not usual[offer.listing.uid].few
+    ]
     groups = sellers([offer.listing for offer in known])
     if len(set(groups)) < _ENOUGH:
         return None

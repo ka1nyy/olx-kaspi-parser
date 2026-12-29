@@ -53,6 +53,12 @@ def test_a_probable_copy_earns_nothing_for_its_price(rate):
     assert points(rate(usual=replace(USUAL, original=900_000), price=300_000))["price"] == 0
 
 
+def test_originals_too_few_to_compare_are_scored_as_unknown(rate):
+    few = Usual(price=900_000, low=900_000, high=900_000, sellers=2, few=True)
+    result = rate(usual=few, price=300_000)
+    assert points(result)["price"] == 2 and not result.flags
+
+
 def test_without_a_usual_price_or_a_price(rate):
     assert points(rate(usual=None))["price"] == 2
     unpriced = rate(price=None)

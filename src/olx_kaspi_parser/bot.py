@@ -181,7 +181,7 @@ class Bot:
             usual = evaluation.usual
             if evaluation.score.value < self.settings.alert_score or not usual:
                 continue
-            if usual.vague or usual.original:  # nothing to call a bargain
+            if usual.vague or usual.original or usual.few:  # nothing to call a bargain
                 continue
             price = evaluation.listing.price
             sent, sent_price = self.store.alerted_price(search.id, evaluation.listing.uid)

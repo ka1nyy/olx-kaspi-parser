@@ -81,7 +81,10 @@ def card(evaluation: Evaluation) -> Card:
     discount = usual.discount(listing.price) if usual else None
     percent = None if discount is None else round(discount * 100)
     if usual and usual.original:
-        percent, verdict = None, f"похоже на копию: оригинал обычно около {rounded(usual.original)}"
+        percent, verdict = None, f"похоже на копию: оригиналы здесь около {rounded(usual.original)}"
+    elif usual and usual.few:
+        sellers = f"{usual.sellers} {plural(usual.sellers, 'продавец', 'продавца', 'продавцов')}"
+        verdict = f"оригиналов здесь мало для сравнения: {sellers}, около {rounded(usual.price)}"
     elif usual and usual.vague:
         percent, verdict = None, "цены на такое очень разные, сравните модели"
     elif percent is None:
@@ -119,7 +122,7 @@ def card(evaluation: Evaluation) -> Card:
 
 
 def _usual(usual: Usual | None) -> str:
-    if usual is None:
+    if usual is None or usual.few:
         return ""
     return f"{'копии' if usual.original else 'обычно'} {price_range(usual.low, usual.high)}"
 

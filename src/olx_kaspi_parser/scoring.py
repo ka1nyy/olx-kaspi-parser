@@ -62,7 +62,7 @@ def _price_parts(listing: Listing, usual: Usual | None) -> tuple[ScorePart, ...]
 def _price_points(listing: Listing, usual: Usual | None) -> float:
     if not listing.price:
         return 0.0
-    if usual is None:
+    if usual is None or usual.few:
         return _UNKNOWN_PRICE_POINTS
     if usual.original:  # a probable copy is never a bargain
         return 0.0
