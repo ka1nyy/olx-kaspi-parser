@@ -15,6 +15,10 @@ from olx_kaspi_parser.words import fold, stem, words
         ("RTX 3060 Ti", "rtx3060 ti"),
         ("Самсунг С23 ультра", "samsung s23 ultra"),
         ("нинтендо свич", "nintendo switch"),
+        ("Айфон 8 плюс 64гб", "iphone 8 plus 64 гб"),
+        ("iPhone 8+ черный", "iphone 8 plus черный"),
+        ("Canon EOS R50 плюс объектив", "canon eos r50 и объектив"),
+        ("PS5 + 2 джойстика", "ps5 2 джойстика"),
     ],
 )
 def test_russian_spellings_and_codes(text, expected):

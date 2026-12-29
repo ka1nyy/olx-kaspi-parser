@@ -105,6 +105,11 @@ _JOINED = (
     (re.compile(r"\bвидеокарт\w* (1[06][5-8]0)(?!\d)"), r"видеокарта gtx \1"),
 )
 _PLUS = re.compile(r"(?<=\d)\s?\+(?!\s?\d)|(?<=pro)\+")
+# "Canon R50 плюс объектив" sells a lens with the camera, not a model called Plus.
+_AND = re.compile(
+    r"(?:\bплюс|\+)\s*(?=(?:объектив|адаптер|чехол|сумк|рюкзак|зарядк|кабел|штатив|микрофон|"
+    r"карт[аыу] памяти|коробк|подар|аккумулятор|батаре|джойстик|геймпад|игр[аыу]\b|диск)\w*)"
+)
 _TOKEN = re.compile(r"\d+(?:[.,]\d+)?|[a-zа-я]+")
 _CODE_LETTERS = 3
 # These stand apart from their number as often as not: "ps 5", "rtx 3060", "galaxy s 23".
@@ -147,7 +152,7 @@ def joined(text: str) -> str:
 
 def words(text: str) -> list[str]:
     """Words, numbers and model codes: "iPhone13 Pro, М2 128гб" -> iphone 13 pro m2 128 гб."""
-    text = _PLUS.sub(" plus ", joined(fold(text)))
+    text = _PLUS.sub(" plus ", _AND.sub(" и ", joined(fold(text))))
     result: list[str] = []
     end = -1
     for match in _TOKEN.finditer(text):
